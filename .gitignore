@@ -2,3 +2,15 @@
 result
 # files to be transferred to the installation server
 transfer
+# empty placeholders created by the claude sandbox
+/.bash_profile
+/.bashrc
+/.claude/
+/.gitconfig
+/.gitmodules
+/.idea
+/.mcp.json
+/.profile
+/.ripgreprc
+/.zprofile
+/.zshrc

@@ -93,9 +93,8 @@ binds {
         spawn-sh "noctalia msg brightness-down"
     }
 
-    // TODO: use a custom screenshot script that pipes into satty so we can edit the screenshot
     Mod+Shift+S {
-        spawn-sh "noctalia msg screenshot-region"
+        spawn "screenshot-region"
     }
     Mod+Left {
         focus-column-left
@@ -314,6 +313,11 @@ xwayland-satellite {
 window-rule {
     match app-id="steam" title=r#"^notificationtoasts_\d+_desktop$"#
     default-floating-position x=10 y=10 relative-to="bottom-right"
+}
+
+window-rule {
+    match app-id="com.gabm.satty"
+    open-floating true
 }
 
 // steam big picture:

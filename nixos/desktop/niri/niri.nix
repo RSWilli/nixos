@@ -191,6 +191,27 @@ in {
       nautilus # file manager
 
       nirimod # graphical niri configuration editor
+
+      # a region screenshot tool: copied to the clipboard right away, then opened in
+      # satty for scribbling; every edit re-copies, Enter/Esc closes
+      (writeShellApplication {
+        name = "screenshot-region";
+        runtimeInputs = [grim slurp wl-clipboard satty];
+        text = ''
+          region=$(slurp -d) || exit 0
+          img=$(mktemp --suffix=.png)
+          trap 'rm -f "$img"' EXIT
+          grim -g "$region" "$img"
+          wl-copy --type image/png < "$img"
+          satty --filename "$img" \
+            --initial-tool brush \
+            --copy-command wl-copy \
+            --auto-copy \
+            --disable-notifications \
+            --actions-on-enter exit \
+            --actions-on-escape exit
+        '';
+      })
     ];
 
     environment.sessionVariables = {

@@ -5,7 +5,8 @@ transfer
 # empty placeholders created by the claude sandbox
 /.bash_profile
 /.bashrc
-/.claude/
+/.claude/*
+!/.claude/skills/
 /.gitconfig
 /.gitmodules
 /.idea

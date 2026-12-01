@@ -8,7 +8,7 @@ with lib; let
 in {
   options.my.autoUpgrade = {
     enable = mkEnableOption "auto upgrade system";
-    autoReboot = mkEnableOption "auto reboot after upgrade";
+    headless = mkEnableOption "headless upgrades: switch live and reboot when kernel/initrd changed";
   };
 
   config = mkIf cfg.enable {
@@ -19,8 +19,12 @@ in {
       dates = "04:00";
       randomizedDelaySec = "45min";
       persistent = true;
-      allowReboot = cfg.autoReboot;
-      operation = "boot";
+      allowReboot = cfg.headless;
+      # headless hosts switch live, desktops apply on next reboot
+      operation =
+        if cfg.headless
+        then "switch"
+        else "boot";
     };
   };
 }

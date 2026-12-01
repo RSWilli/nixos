@@ -50,7 +50,7 @@
 
     autoUpgrade = {
       enable = true;
-      autoReboot = true;
+      headless = true;
     };
 
     luksAutoUnlock.enable = true;

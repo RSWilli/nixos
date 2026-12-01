@@ -39,6 +39,8 @@
       "HIST_EXPIRE_DUPS_FIRST"
       "HIST_FIND_NO_DUPS"
 
+      "INTERACTIVE_COMMENTS" # Allow comments in interactive shells, aka '#' in commands as comments
+
       "COMPLETE_ALIASES" # Prevents aliases on the command line from being internally substituted before completion is attempted.  The effect is to make the alias a distinct command for completion purposes.
     ];
 

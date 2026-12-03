@@ -89,6 +89,7 @@ with lib; let
         "*.claudeusercontent.com" # Claude in Chrome bridge
 
         # Go
+        "golang.org" # GOPROXY=direct vanity imports
         "*.golang.org"
         "storage.googleapis.com" # module zips from proxy.golang.org
         "go.dev"
@@ -107,15 +108,21 @@ with lib; let
         "ghcr.io"
         "cache.nixos.org"
         "channels.nixos.org"
+        "archive.archlinux.org"
 
         "*.streamonkey.net"
+        "*.aireal-group.net"
 
         # local docker services; resolves to 127.0.0.1, which srt only
         # dials when allow-listed
         "local.streamonkey.net"
         "127.0.0.1"
       ];
-      deniedDomains = []; # required by srt
+      # reasons are shown to the agent
+      deniedDomainReasons = {
+        "gitlab.freedesktop.org" = "gitlab.freedesktop.org blocks automated access; ask the user to look it up";
+      };
+      deniedDomains = attrNames srtSettings.network.deniedDomainReasons;
       # nix daemon, dbus proxy; dangerous sockets hidden below
       allowAllUnixSockets = true;
     };

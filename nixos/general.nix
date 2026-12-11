@@ -28,4 +28,9 @@
 
   # enable microcode updates for CPU
   hardware.enableRedistributableFirmware = true;
+
+  # VPN clients (netbird, tailscale) set DNS per interface instead of taking over
+  # /etc/resolv.conf, and NetworkManager keeps the uplink DNS current when switching networks.
+  # without it netbird keeps the nameservers of the network it started on.
+  services.resolved.enable = true;
 }

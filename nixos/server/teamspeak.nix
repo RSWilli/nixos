@@ -35,6 +35,14 @@ in {
       };
     };
 
+    # ts3server resolves its license servers once at startup and doesn't retry DNS, so start it
+    # only after NetworkManager has a connection (and DNS servers in resolved). Otherwise it
+    # shuts down after failing to reach the license server for 2h.
+    systemd.services."container@teamspeak" = {
+      wants = ["network-online.target"];
+      after = ["network-online.target"];
+    };
+
     # ts3server keeps refreshing its license files in the data dir, so back the dir up regularly.
     # the sqlite db is copied with .backup to get a consistent snapshot while the server runs
     systemd.services.backup-teamspeak = mkIf config.my.backup.enable {

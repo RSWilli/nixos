@@ -28,12 +28,13 @@ in {
         ];
       }
     )
-    (
-      mkIf cfg.teamspeak {
-        environment.systemPackages = [
-          pkgs.teamspeak6-client
-        ];
-      }
-    )
+    # disabled until https://github.com/NixOS/nixpkgs/pull/601375 lands in unstable
+    # (
+    #   mkIf cfg.teamspeak {
+    #     environment.systemPackages = [
+    #       pkgs.teamspeak6-client
+    #     ];
+    #   }
+    # )
   ];
 }

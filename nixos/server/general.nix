@@ -26,7 +26,14 @@ in {
     # port 22 is not forwarded by the router, so only reachable from LAN and VPN
     services.openssh.enable = true;
 
-    services.fail2ban.enable = true;
+    # service modules add their own jails
+    services.fail2ban = {
+      enable = true;
+      # repeat offenders get banned for increasingly long times
+      bantime-increment.enable = true;
+      # never lock out LAN and VPN clients (netbird, tailscale): all private and ULA ranges, as in geoblock.nix
+      ignoreIP = ["10.0.0.0/8" "172.16.0.0/12" "192.168.0.0/16" "100.64.0.0/10" "fc00::/7" "fe80::/10"];
+    };
 
     my.netbird.enable = true;
 
@@ -53,6 +60,13 @@ in {
       recommendedTlsSettings = true;
       recommendedOptimisation = true;
       recommendedGzipSettings = true;
+
+      # requests for unknown hostnames (scanners hitting the IP) get no certificate and no answer
+      virtualHosts."_" = {
+        default = true;
+        rejectSSL = true;
+        locations."/".return = "444";
+      };
     };
 
     # https is only reachable from inside the VPN

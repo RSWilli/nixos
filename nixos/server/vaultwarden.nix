@@ -38,5 +38,14 @@ in {
         proxyWebsockets = true;
       };
     };
+
+    # vaultwarden takes the client IP from nginx' X-Real-IP
+    services.fail2ban.jails.vaultwarden = {
+      filter.Definition = {
+        failregex = "Username or password is incorrect\\. Try again\\. IP: <ADDR>\\. Username:";
+        journalmatch = "_SYSTEMD_UNIT=vaultwarden.service";
+      };
+      settings.port = "https";
+    };
   };
 }

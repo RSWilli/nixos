@@ -24,6 +24,10 @@
   # nh diffs remote deployments by running dix on the target
   environment.systemPackages = [pkgs.dix];
 
+  # used by immich and paperless. Major upgrades need a manual migration, see
+  # https://nixos.org/manual/nixos/stable/#module-services-postgres-upgrading
+  services.postgresql.package = pkgs.postgresql_19;
+
   my = {
     server = {
       enable = true;

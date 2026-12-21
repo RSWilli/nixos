@@ -4,7 +4,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.my.desktop.niri;
 
   toToml = pkgs.formats.toml {};
@@ -193,15 +194,20 @@ in {
       nirimod # graphical niri configuration editor
 
       # a region screenshot tool: copied to the clipboard right away, then opened in
-      # satty for scribbling; every edit re-copies, Enter/Esc closes
+      # satty for scribbling; every edit re-copies, Enter/Esc closes.
+      # the screen is frozen first, because slurp grabbing the pointer makes apps
+      # drop hover state before grim captures
       (writeShellApplication {
         name = "screenshot-region";
-        runtimeInputs = [grim slurp wl-clipboard satty];
+        runtimeInputs = [wayfreeze grim slurp procps wl-clipboard satty];
         text = ''
-          region=$(slurp -d) || exit 0
           img=$(mktemp --suffix=.png)
           trap 'rm -f "$img"' EXIT
-          grim -g "$region" "$img"
+          export img
+          # wayfreeze only ends when killed, so its exit status is always 143
+          # shellcheck disable=SC2016
+          wayfreeze --after-freeze-cmd 'region=$(slurp -d) && grim -g "$region" "$img"; pkill -x wayfreeze' || true
+          [ -s "$img" ] || exit 0
           wl-copy --type image/png < "$img"
           satty --filename "$img" \
             --initial-tool brush \

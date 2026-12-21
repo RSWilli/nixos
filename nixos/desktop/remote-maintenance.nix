@@ -4,7 +4,8 @@
   config,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.my.desktop.remoteMaintenance;
 in {
   options.my.desktop.remoteMaintenance = {

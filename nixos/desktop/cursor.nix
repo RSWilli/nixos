@@ -5,7 +5,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.my.desktop;
 
   # Shipped as a package rather than via environment.etc so steam

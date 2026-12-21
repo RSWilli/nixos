@@ -4,7 +4,8 @@
   config,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.my.desktop;
 in {
   config = mkIf (cfg.gnome.enable || cfg.kde.enable || cfg.niri.enable) {

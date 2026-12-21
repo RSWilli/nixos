@@ -4,7 +4,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.my.desktop.kde;
 in {
   options.my.desktop.kde = {

@@ -14,7 +14,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.my.podman;
 in {
   options.my.podman = {

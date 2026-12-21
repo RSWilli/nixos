@@ -6,7 +6,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.my.luksAutoUnlock;
 in {
   options.my.luksAutoUnlock = {

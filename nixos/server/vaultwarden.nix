@@ -3,7 +3,8 @@
   config,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.my.server.vaultwarden;
 
   domain = "vault.${config.my.server.domain}";

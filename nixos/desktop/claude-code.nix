@@ -11,7 +11,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.my.claude;
 
   # Claude's own caches; private to willi (cache poisoning)

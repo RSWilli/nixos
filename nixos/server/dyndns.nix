@@ -5,7 +5,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.my.server.dyndns;
 in {
   options.my.server.dyndns = {

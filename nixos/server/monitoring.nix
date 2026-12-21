@@ -4,7 +4,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.my.server.monitoring;
 
   domain = "grafana.${config.my.server.domain}";

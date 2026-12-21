@@ -4,7 +4,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.my.server.immich;
 
   domain = "immich.${config.my.server.domain}";

@@ -7,7 +7,8 @@
   config,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.my.netbird;
 in {
   options.my.netbird = {

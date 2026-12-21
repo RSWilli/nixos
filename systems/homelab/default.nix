@@ -48,10 +48,7 @@
       };
     };
 
-    autoUpgrade = {
-      enable = true;
-      headless = true;
-    };
+    autoUpgrade.headless = true;
 
     luksAutoUnlock.enable = true;
 

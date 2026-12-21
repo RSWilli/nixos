@@ -22,7 +22,6 @@
   powerManagement.enable = true;
 
   my = {
-    autoUpgrade.enable = true;
     luksAutoUnlock.enable = true;
 
     desktop = {

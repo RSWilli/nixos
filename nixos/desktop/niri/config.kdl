@@ -309,6 +309,19 @@ xwayland-satellite {
     path "xwayland-satellite"
 }
 
+// lives on the laptop panel; without it (e.g. the two-screen desktop) niri
+// puts it on the primary monitor instead
+workspace "comms" {
+    open-on-output "LG Display 0x07A6 Unknown"
+}
+
+window-rule {
+    match app-id=r#"^chromium"#
+    match app-id=r#"^info\.mumble\.Mumble$"#
+    match app-id=r#"^org\.telegram\.desktop$"#
+    open-on-workspace "comms"
+}
+
 // steam notifications:
 window-rule {
     match app-id="steam" title=r#"^notificationtoasts_\d+_desktop$"#

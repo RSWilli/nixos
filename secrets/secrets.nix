@@ -9,9 +9,9 @@ let
 
   AIRNB0017 = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIADeWaKQ194hhRQoU6C+Q2xwbaADaDyM9ZYbvxtrvdTS";
 
-  # creative = "TODO";
+  creative = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMOc2Fey22QT12yhfgsPo6+FPUqxNzxwtw9VKVhKjUEe";
 
-  all = [willi main homelab think AIRNB0017];
+  all = [willi main homelab think AIRNB0017 creative];
 in {
   "root-password.age".publicKeys = all;
 

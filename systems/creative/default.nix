@@ -45,7 +45,7 @@
     thunderbird
     xournalpp
 
-    affinity-v3
+    # affinity-v3
   ];
 
   # fingerprint sensor, see https://wiki.nixos.org/wiki/Fingerprint_scanner

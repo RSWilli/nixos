@@ -121,12 +121,14 @@
           )
           (
             pkgs.writeShellScriptBin "remote-boot" ''
-              ${pkgs.nh}/bin/nh os boot -H homelab --target-host root@homelab.netbird.cloud --build-host root@homelab.netbird.cloud --ask
+              host="''${1:-homelab}"
+              ${pkgs.nh}/bin/nh os boot -H "$host" --target-host "root@$host.netbird.cloud" --build-host "root@$host.netbird.cloud" --ask
             ''
           )
           (
             pkgs.writeShellScriptBin "remote-apply" ''
-              ${pkgs.nh}/bin/nh os switch -H homelab --target-host root@homelab.netbird.cloud --build-host root@homelab.netbird.cloud --ask
+              host="''${1:-homelab}"
+              ${pkgs.nh}/bin/nh os switch -H "$host" --target-host "root@$host.netbird.cloud" --build-host "root@$host.netbird.cloud" --ask
             ''
           )
           (

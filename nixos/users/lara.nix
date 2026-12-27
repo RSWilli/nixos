@@ -14,7 +14,7 @@ in {
   };
 
   config = mkIf cfg.lara.enable {
-    age.secrets.password.file = ../../secrets/password.age;
+    age.secrets.password-lara.file = ../../secrets/password-lara.age;
 
     users.users = {
       lara = {
@@ -26,9 +26,10 @@ in {
           "networkmanager"
           "render"
           "video"
+          "wheel"
         ];
 
-        hashedPasswordFile = config.age.secrets.password.path;
+        hashedPasswordFile = config.age.secrets.password-lara.path;
       };
     };
   };

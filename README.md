@@ -7,6 +7,7 @@ This repo contains the flake configuration for my NixOS systems. Will always be 
 Currently the following systems are configured:
 
 - `main`: My desktop gaming PC with an AMD Ryzen 5 5600X and an AMD Radeon RX 7800 XT
+- `creative`: The Framework 12 (Intel Core Series) of my Girlfriend
 - `think`: My laptop, a Lenovo Thinkpad X13
 - `AIRNB0017`: My work laptop, a Dell Pro 14 Plus
 - `homelab`: My homelab server, a Dell Optiplex Micro 3070 (Fritz!Box setup: [systems/homelab/README.md](systems/homelab/README.md))

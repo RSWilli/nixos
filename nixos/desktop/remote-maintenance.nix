@@ -1,6 +1,7 @@
 # ssh access for remote maintenance (log in as root), only reachable via the netbird VPN
 {
   lib,
+  pkgs,
   config,
   ...
 }:

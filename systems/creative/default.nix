@@ -24,6 +24,8 @@
   my = {
     luksAutoUnlock.enable = true;
 
+    i18n.language = "de_DE.UTF-8";
+
     desktop = {
       kde.enable = true;
 

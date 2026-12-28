@@ -20,5 +20,7 @@ in {
       openFirewall = false;
     };
     networking.firewall.interfaces.${config.services.netbird.clients.default.interface}.allowedTCPPorts = [22];
+
+    environment.systemPackages = [pkgs.dix];
   };
 }

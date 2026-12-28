@@ -1,6 +1,6 @@
 # Bumps flake.lock daily so the hosts' auto-upgrades (nixos/auto-upgrade.nix) pick up security fixes.
-# Only pushed if every host still evaluates; a lock that evaluates but fails to build makes the
-# hosts' upgrade fail and keep the running system.
+# Only pushed if every host still evaluates and no host has to compile a package that is missing
+# from the binary cache, e.g. because Hydra failed to build it. Such a run fails and is retried the next night.
 name: update flake.lock
 
 on:
@@ -19,16 +19,21 @@ jobs:
       - uses: actions/checkout@v5
       - uses: cachix/install-nix-action@v31
 
+      # packages the hosts compile themselves with the current lock (unfree, own packages, ...)
+      - run: .github/compiles.sh > /tmp/old.txt
+
       - run: nix flake update
 
-      - name: Evaluate all hosts
+      # evaluates every host and refuses the bump if a host would have to compile a package
+      # that it does not compile with the current lock, i.e. one Hydra has not built (yet)
+      - name: Check hosts need no new builds
         run: |
-          for host in $(nix eval --json .#nixosConfigurations --apply builtins.attrNames | jq -r '.[]'); do
-            echo "::group::$host"
-            nix eval --raw ".#nixosConfigurations.$host.config.system.build.toplevel.drvPath"
-            echo
-            echo "::endgroup::"
-          done
+          .github/compiles.sh > /tmp/new.txt
+          new=$(comm -13 /tmp/old.txt /tmp/new.txt)
+          if [ -n "$new" ]; then
+            echo "::error::not pushing, hosts would have to build: ${new//$'\n'/, }"
+            exit 1
+          fi
 
       - name: Commit and push
         run: |

@@ -28,7 +28,7 @@
       kde.enable = true;
 
       steam = true;
-      libreoffice = true;
+      # libreoffice = true;
       flatpak = true; # lets her install apps herself via Discover
       remoteMaintenance.enable = true;
     };

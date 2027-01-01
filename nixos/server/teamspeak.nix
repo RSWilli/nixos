@@ -8,40 +8,24 @@ with lib;
 let
   cfg = config.my.server.teamspeak;
 
-  ts = config.containers.teamspeak.config.services.teamspeak3;
+  ts = config.services.teamspeak3;
 in {
   options.my.server.teamspeak = {
     enable = mkEnableOption "teamspeak";
   };
 
   config = mkIf cfg.enable {
-    # teamspeak runs in a nspawn container, sharing the host network.
-    # state lives in /var/lib/nixos-containers/teamspeak/var/lib/teamspeak3-server
-    containers.teamspeak = {
-      autoStart = true;
-
-      # own uid/gid range, root in the container is not root on the host
-      privateUsers = "pick";
-
-      config = {
-        # reuse the host pkgs, this also inherits allowUnfree
-        nixpkgs.pkgs = pkgs;
-
-        services.teamspeak3.enable = true;
-
-        # the host network is shared, so the host firewall is the one that counts
-        networking.firewall.enable = false;
-
-        system.stateVersion = config.system.stateVersion;
-      };
-    };
+    # the upstream module already runs ts3server as its own user with systemd sandboxing
+    services.teamspeak3.enable = true;
 
     # ts3server resolves its license servers once at startup and doesn't retry DNS, so start it
     # only after NetworkManager has a connection (and DNS servers in resolved). Otherwise it
     # shuts down after failing to reach the license server for 2h.
-    systemd.services."container@teamspeak" = {
+    systemd.services.teamspeak3-server = {
       wants = ["network-online.target"];
       after = ["network-online.target"];
+      # the 2h accounting shutdown exits with status 0, so on-failure doesn't restart it
+      serviceConfig.Restart = mkForce "always";
     };
 
     # ts3server keeps refreshing its license files in the data dir, so back the dir up regularly.
@@ -52,7 +36,7 @@ in {
       path = [pkgs.rsync pkgs.sqlite];
       serviceConfig.Type = "oneshot";
       script = ''
-        src=/var/lib/nixos-containers/teamspeak${ts.dataDir}
+        src=${ts.dataDir}
         dst=${config.my.backup.directory}/teamspeak
         mkdir -p "$dst"
         rsync -a --delete --exclude 'ts3server.sqlitedb*' "$src/" "$dst/"
